@@ -1,0 +1,300 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== Users & Authentication ====================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String?
+  emailVerified DateTime?
+  image         String?
+  role          Role      @default(USER)
+  otpCode       String?
+  otpExpires    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+  cart     Cart?
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+// تم تحديث هذا الموديل ليشمل بيانات الموقع والجهاز
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // معلومات الجهاز والمتصفح
+  userAgent    String?  @db.Text 
+  
+  // معلومات الموقع الجغرافي (جديد)
+  ip           String?  // عنوان IP
+  country      String?  // الدولة
+  city         String?  // المدينة
+  
+  // التوقيتات
+  lastAccessed DateTime @default(now())
+  createdAt    DateTime @default(now())
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ==================== Categories ====================
+
+model Category {
+  id          String              @id @default(cuid())
+  name        String              @unique
+  slug        String              @unique
+  description String?             @db.Text
+  image       String?
+  
+  products    Product[]
+  packages    Package[]
+  heroSlides  CategoryHeroSlide[]
+  
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model CategoryHeroSlide {
+  id         String   @id @default(cuid())
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  
+  mediaUrl   String
+  mediaType  String   // IMAGE, VIDEO, YOUTUBE
+  title      String?
+  subtitle   String?
+  buttonLink String?
+  order      Int      @default(0)
+  
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([categoryId])
+}
+
+model GlobalCategoryHero {
+  id         String   @id @default(cuid())
+  mediaUrl   String
+  mediaType  String
+  title      String?
+  subtitle   String?
+  buttonLink String?
+  order      Int      @default(0)
+  
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// ==================== Products ====================
+
+model Product {
+  id          String           @id @default(cuid())
+  name        String
+  description String?          @db.Text
+  images      String[]
+  featured    Boolean          @default(false)
+  categoryId  String?
+  category    Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  
+  variants    ProductVariant[]
+  cartItems   CartItem[]
+  heroSlides  ProductHeroSlide[]
+  
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model ProductVariant {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  name      String
+  size      String?
+  color     String?
+  woodType  String?
+  image     String? 
+  
+  price     Float
+  stock     Int     @default(0)
+  
+  cartItems   CartItem[]
+  packageItems PackageItem[]
+}
+
+model ProductHeroSlide {
+  id         String   @id @default(cuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  mediaUrl   String
+  mediaType  String
+  title      String?
+  subtitle   String?
+  order      Int      @default(0)
+
+  @@index([productId])
+}
+
+model GlobalProductHero {
+  id         String   @id @default(cuid())
+  mediaUrl   String
+  mediaType  String
+  title      String?
+  subtitle   String?
+  order      Int      @default(0)
+}
+
+// ==================== Packages ====================
+
+model Package {
+  id          String           @id @default(cuid())
+  name        String
+  description String?          @db.Text
+  images      String[]
+  featured    Boolean          @default(false)
+  
+  categoryId  String?
+  category    Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  
+  variants    PackageVariant[]
+  cartItems   CartItem[]
+  heroSlides  PackageHeroSlide[]
+  
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model PackageVariant {
+  id            String       @id @default(cuid())
+  packageId     String
+  package       Package      @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  
+  name          String
+  size          String?
+  color         String?
+  woodType      String?
+  image         String?      
+  
+  price         Float
+  originalPrice Float
+  stock         Int          @default(0)
+  
+  items         PackageItem[]
+  cartItems     CartItem[]
+}
+
+model PackageItem {
+  id               String          @id @default(cuid())
+  packageVariantId String
+  packageVariant   PackageVariant  @relation(fields: [packageVariantId], references: [id], onDelete: Cascade)
+  
+  productVariantId String
+  productVariant   ProductVariant  @relation(fields: [productVariantId], references: [id], onDelete: Cascade)
+  
+  quantity         Int             @default(1)
+}
+
+model PackageHeroSlide {
+  id         String   @id @default(cuid())
+  packageId  String
+  package    Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  
+  mediaUrl   String
+  mediaType  String
+  title      String?
+  subtitle   String?
+  order      Int      @default(0)
+
+  @@index([packageId])
+}
+
+model GlobalPackageHero {
+  id         String   @id @default(cuid())
+  mediaUrl   String
+  mediaType  String
+  title      String?
+  subtitle   String?
+  order      Int      @default(0)
+}
+
+// ==================== Cart ====================
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cartId    String
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  quantity  Int     @default(1)
+
+  productId  String?
+  product    Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantId  String?
+  variant    ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  packageId    String?
+  package      Package? @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  packageVariantId String?
+  packageVariant  PackageVariant? @relation(fields: [packageVariantId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, variantId, packageVariantId])
+}
+
+// ==================== System Settings ====================
+
+model ExchangeRate {
+  id        String   @id @default("main")
+  rate      Float
+  updatedAt DateTime @updatedAt
+}
