@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/lib/auth'; // تم التحديث لاستخدام auth
+import { auth } from '@/lib/auth'; 
 import { prisma } from '@/lib/prisma';
 
+// GET: جلب فئة واحدة باستخدام الـ ID
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح: Promise
+  { params }: { params: Promise<{ id: string }> } 
 ) {
   try {
-    // يجب استخدام await لاستخراج القيم
     const { id } = await params;
 
     const category = await prisma.category.findUnique({
@@ -16,43 +16,67 @@ export async function GET(
         heroSlides: { orderBy: { order: 'asc' } },
       },
     });
-    if (!category) return NextResponse.json({ error: 'غير موجود' }, { status: 404 });
+
+    if (!category) {
+      return NextResponse.json({ error: 'الفئة غير موجودة' }, { status: 404 });
+    }
+
     return NextResponse.json(category);
   } catch (error) {
-    return NextResponse.json({ error: 'حدث خطأ' }, { status: 500 });
+    console.error("GET Category Error:", error);
+    return NextResponse.json({ error: 'حدث خطأ في الخادم' }, { status: 500 });
   }
 }
 
+// PUT: تحديث فئة
 export async function PUT(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح: Promise
+  { params }: { params: Promise<{ id: string }> } 
 ) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth(); 
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
 
-    const { id } = await params; // استخراج القيمة
+    const { id } = await params; 
     const data = await request.json();
-    const { name, description, image, heroSlides } = data;
-    const slug = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    const { name, nameEn, description, descriptionEn, image, heroSlides } = data;
+    
+    // تحديث الـ Slug أيضاً عند التعديل للمحافظة على نظافة قاعدة البيانات
+    const slugSource = nameEn || name;
+    let slug = slugSource
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^\w\u0600-\u06FF-]/g, '');
+
+    if (!slug) slug = `cat-${Date.now()}`;
 
     const updatedCategory = await prisma.$transaction(async (tx) => {
+      // 1. حذف الشرائح القديمة
       await tx.categoryHeroSlide.deleteMany({
         where: { categoryId: id }
       });
 
+      // 2. تحديث الفئة وإنشاء الشرائح الجديدة
       return tx.category.update({
         where: { id },
         data: {
           name,
-          slug,
+          nameEn,
           description,
+          descriptionEn,
           image,
+          slug, // يتم تحديثه لكنه لا يؤثر على الروابط الآن
           heroSlides: heroSlides ? {
             create: heroSlides.map((slide: any, index: number) => ({
-              ...slide,
+              mediaUrl: slide.mediaUrl,
+              mediaType: slide.mediaType,
+              title: slide.title,
+              subtitle: slide.subtitle,
+              titleEn: slide.titleEn,
+              subtitleEn: slide.subtitleEn,
+              buttonLink: slide.buttonLink,
               order: index
             }))
           } : undefined
@@ -68,23 +92,33 @@ export async function PUT(
   }
 }
 
+// DELETE: حذف فئة
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح: Promise
+  { params }: { params: Promise<{ id: string }> } 
 ) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth(); 
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
     
-    const { id } = await params; // استخراج القيمة
+    const { id } = await params; 
 
-    await prisma.category.delete({
-      where: { id },
+    // استخدام Transaction لحذف الشرائح المرتبطة أولاً ثم الفئة
+    await prisma.$transaction(async (tx) => {
+      await tx.categoryHeroSlide.deleteMany({
+        where: { categoryId: id }
+      });
+      
+      await tx.category.delete({
+        where: { id },
+      });
     });
-    return NextResponse.json({ message: 'تم الحذف' });
+
+    return NextResponse.json({ message: 'تم الحذف بنجاح' });
   } catch (error) {
-    return NextResponse.json({ error: 'حدث خطأ' }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'حدث خطأ أثناء الحذف' }, { status: 500 });
   }
 }

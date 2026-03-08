@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/lib/auth'; // تم التحديث
+import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { getExchangeRate, calculateUSDPrice } from '@/lib/currency';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params; // استخراج القيمة
+    const { id } = await params;
 
     const pkg = await prisma.package.findUnique({
       where: { id },
@@ -51,17 +51,17 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth();
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
 
-    const { id } = await params; // استخراج القيمة
+    const { id } = await params;
     const data = await request.json();
-    const { name, description, images, featured, categoryId, variants, heroSlides } = data;
+    const { name, nameEn, description, descriptionEn, images, featured, categoryId, variants, heroSlides } = data;
 
     const updatedPackage = await prisma.$transaction(async (tx) => {
       await tx.packageVariant.deleteMany({ where: { packageId: id } });
@@ -71,7 +71,9 @@ export async function PUT(
         where: { id },
         data: {
           name,
+          nameEn,
           description,
+          descriptionEn,
           images: images || [],
           featured: featured || false,
           categoryId: categoryId || null,
@@ -81,6 +83,8 @@ export async function PUT(
               mediaType: s.mediaType,
               title: s.title,
               subtitle: s.subtitle,
+              titleEn: s.titleEn,
+              subtitleEn: s.subtitleEn,
               order: index
             }))
           } : undefined,
@@ -116,15 +120,15 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth();
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
 
-    const { id } = await params; // استخراج القيمة
+    const { id } = await params;
 
     await prisma.package.delete({ where: { id } });
     return NextResponse.json({ message: 'تم الحذف' });

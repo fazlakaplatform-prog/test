@@ -1,3 +1,5 @@
+// prisma/schema.prisma
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -51,7 +53,6 @@ model Account {
   @@unique([provider, providerAccountId])
 }
 
-// تم تحديث هذا الموديل ليشمل بيانات الموقع والجهاز
 model Session {
   id           String   @id @default(cuid())
   sessionToken String   @unique
@@ -59,15 +60,11 @@ model Session {
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   
-  // معلومات الجهاز والمتصفح
   userAgent    String?  @db.Text 
+  ip           String? 
+  country      String? 
+  city         String? 
   
-  // معلومات الموقع الجغرافي (جديد)
-  ip           String?  // عنوان IP
-  country      String?  // الدولة
-  city         String?  // المدينة
-  
-  // التوقيتات
   lastAccessed DateTime @default(now())
   createdAt    DateTime @default(now())
 }
@@ -84,9 +81,16 @@ model VerificationToken {
 
 model Category {
   id          String              @id @default(cuid())
-  name        String              @unique
+  
+  // Arabic Content
+  name        String              // Arabic Name
+  description String?             @db.Text // Arabic Description
+  
+  // English Content (New)
+  nameEn      String?             // English Name
+  descriptionEn String?           @db.Text // English Description
+  
   slug        String              @unique
-  description String?             @db.Text
   image       String?
   
   products    Product[]
@@ -104,8 +108,12 @@ model CategoryHeroSlide {
   
   mediaUrl   String
   mediaType  String   // IMAGE, VIDEO, YOUTUBE
-  title      String?
-  subtitle   String?
+  title      String?  // Arabic Title
+  subtitle   String?  // Arabic Subtitle
+  
+  titleEn    String?  // English Title (New)
+  subtitleEn String?  // English Subtitle (New)
+  
   buttonLink String?
   order      Int      @default(0)
   
@@ -119,8 +127,10 @@ model GlobalCategoryHero {
   id         String   @id @default(cuid())
   mediaUrl   String
   mediaType  String
-  title      String?
-  subtitle   String?
+  title      String?  // Arabic
+  subtitle   String?  // Arabic
+  titleEn    String?  // English (New)
+  subtitleEn String?  // English (New)
   buttonLink String?
   order      Int      @default(0)
   
@@ -132,8 +142,15 @@ model GlobalCategoryHero {
 
 model Product {
   id          String           @id @default(cuid())
-  name        String
-  description String?          @db.Text
+  
+  // Arabic Content
+  name        String           // Arabic Name
+  description String?          @db.Text // Arabic Description
+  
+  // English Content (New)
+  nameEn      String?          // English Name
+  descriptionEn String?        @db.Text // English Description
+  
   images      String[]
   featured    Boolean          @default(false)
   categoryId  String?
@@ -152,7 +169,7 @@ model ProductVariant {
   productId String
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   
-  name      String
+  name      String  // Assuming variant name can remain language neutral or specific handling needed later
   size      String?
   color     String?
   woodType  String?
@@ -172,8 +189,11 @@ model ProductHeroSlide {
   
   mediaUrl   String
   mediaType  String
-  title      String?
-  subtitle   String?
+  title      String?  // Arabic
+  subtitle   String?  // Arabic
+  titleEn    String?  // English (New)
+  subtitleEn String?  // English (New)
+  
   order      Int      @default(0)
 
   @@index([productId])
@@ -185,6 +205,8 @@ model GlobalProductHero {
   mediaType  String
   title      String?
   subtitle   String?
+  titleEn    String?  // English (New)
+  subtitleEn String?  // English (New)
   order      Int      @default(0)
 }
 
@@ -192,8 +214,15 @@ model GlobalProductHero {
 
 model Package {
   id          String           @id @default(cuid())
-  name        String
-  description String?          @db.Text
+  
+  // Arabic Content
+  name        String           // Arabic Name
+  description String?          @db.Text // Arabic Description
+  
+  // English Content (New)
+  nameEn      String?          // English Name
+  descriptionEn String?        @db.Text // English Description
+  
   images      String[]
   featured    Boolean          @default(false)
   
@@ -245,8 +274,11 @@ model PackageHeroSlide {
   
   mediaUrl   String
   mediaType  String
-  title      String?
-  subtitle   String?
+  title      String?  // Arabic
+  subtitle   String?  // Arabic
+  titleEn    String?  // English (New)
+  subtitleEn String?  // English (New)
+  
   order      Int      @default(0)
 
   @@index([packageId])
@@ -258,6 +290,8 @@ model GlobalPackageHero {
   mediaType  String
   title      String?
   subtitle   String?
+  titleEn    String?
+  subtitleEn String?
   order      Int      @default(0)
 }
 

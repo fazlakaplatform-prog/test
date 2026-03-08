@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/lib/auth'; // تم التحديث
+import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
 export async function GET() {
@@ -19,20 +19,33 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth();
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
 
     const data = await request.json();
-    const { name, description, image, heroSlides } = data;
-    const slug = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    const { name, nameEn, description, descriptionEn, image, heroSlides } = data;
+    
+    // === إصلاح توليد الـ Slug ===
+    // نفضل استخدام الاسم الإنجليزي للـ Slug، وإذا لم يكن موجوداً نستخدم العربي مع السماح بالحروف العربية
+    const slugSource = nameEn || name;
+    let slug = slugSource
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      // السماح بالحروف الإنجليزية، والأرقام، والشرطات، والحروف العربية
+      .replace(/[^\w\u0600-\u06FF-]/g, '');
+
+    // للتأكد من عدم وجود slug فارغ
+    if (!slug) slug = `cat-${Date.now()}`;
 
     const category = await prisma.category.create({
       data: {
         name,
-        slug,
+        nameEn: nameEn || name,
         description,
+        descriptionEn,
+        slug,
         image,
         heroSlides: heroSlides ? {
           create: heroSlides.map((slide: any, index: number) => ({

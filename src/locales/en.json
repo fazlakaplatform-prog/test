@@ -1,0 +1,527 @@
+{
+  "navbar": {
+    "home": "Home",
+    "categories": "Categories",
+    "products": "Products",
+    "packages": "Packages",
+    "about": "About Us",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "profile": "Profile",
+    "orders": "My Orders",
+    "admin": "Dashboard",
+    "store": "Store",
+    "settings": "Settings"
+  },
+  "footer": {
+    "about_text": "We offer the latest office and home furniture designs with high quality standards that exceed your expectations, making your spaces more comfortable and elegant.",
+    "quick_links": "Quick Links",
+    "customer_service": "Customer Service",
+    "contact_us": "Contact Us",
+    "address": "Autostrad Road, immediately after the Contractors Club, towards Maadi, in front of Munshiat Nasser, Al-Matlaa Station",
+    "working_hours": "Sat - Thu: 9 AM - 10 PM",
+    "map_link": "Location on Map",
+    "rights": "All Rights Reserved",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "faq": "FAQ",
+    "shipping": "Shipping",
+    "returns": "Returns Policy",
+    "support": "Support Center"
+  },
+  "contact_page": {
+    "hero_tag": "We are here to help you",
+    "hero_title": "Contact Us",
+    "hero_subtitle": "Our specialized team is ready to answer your inquiries and provide technical support 24/7",
+    "call_us": "Call Us",
+    "address_title": "Address",
+    "address_text": "Autostrad Road, immediately after the Contractors Club, towards Maadi, in front of Munshiat Nasser, Al-Matlaa Station",
+    "map_link": "View Location on Map",
+    "hours_title": "Working Hours",
+    "hours_text": "Sat - Thu: 9 AM - 10 PM",
+    "form_title": "Send us a message",
+    "form_subtitle": "Whether you have a product inquiry or a quote request, we are waiting for you.",
+    "name_label": "Full Name",
+    "name_placeholder": "Enter your name",
+    "email_label": "Email Address",
+    "email_placeholder": "example@email.com",
+    "subject_label": "Subject",
+    "subject_placeholder": "Reason for contact",
+    "message_label": "Message",
+    "message_placeholder": "Write your message here in detail...",
+    "send_btn": "Send Message",
+    "success_msg": "Message sent successfully!",
+    "error_msg": "An error occurred",
+    "open_maps": "Open in Google Maps"
+  },
+  "google_review": {
+    "title": "Excellent Rating on Google",
+    "subtitle": "Based on real customer reviews",
+    "button": "See Reviews"
+  },
+  "newsletter": {
+    "badge": "Newsletter",
+    "title_part1": "Be the first to know",
+    "title_part2": "Latest Offers",
+    "description": "Subscribe now to our mailing list and get exclusive updates.",
+    "placeholder": "Enter your email address",
+    "button": "Subscribe Now",
+    "success_title": "Successfully Subscribed!",
+    "success_message": "Thank you, we will send updates soon.",
+    "privacy_note": "We respect your privacy. No spam emails."
+  },
+  "testimonials": {
+    "badge": "Real Experiences",
+    "title_part1": "Our Customers'",
+    "title_part2": "Reviews",
+    "description": "We are proud of the trust of thousands of customers. Join our family today.",
+    "more_button": "Read More Reviews",
+    "verified_text": "All reviews are verified"
+  },
+  "about_page": {
+    "hero_tag": "Luxury Office Furniture",
+    "hero_title_1": "Crafted with",
+    "hero_title_2": "Expertise",
+    "hero_title_3": "Distinguished by",
+    "hero_title_4": "Quality",
+    "hero_subtitle": "Since 2009, we have elevated the concept of the office environment, offering works of art that combine royal luxury and modern practicality, creating a success story that lasts over time.",
+    "story_title": "A Legacy of Excellence",
+    "story_p1": "The journey of 'Al-Tayeb' began with an ambitious vision to redefine the concept of office furniture in the Arab region. We were not just seeking to sell desks and chairs, but our goal was to create work environments that inspire leaders and embrace creativity.",
+    "story_p2": "We believe that luxury is not just an external appearance, but an intricate blend of luxurious global materials, engineering designs that consider the human body, and details pulsating with life in every corner.",
+    "story_p3": "Today, we are proud to be the primary partner of ministries, major banks, and leading companies, becoming part of their success stories spanning over 15 years.",
+    "experience_years": "15+",
+    "experience_label": "Years of Excellence",
+    "foundation": "Company established in 2009",
+    "why_title": "Why Choose",
+    "why_subtitle": "We provide an exceptional shopping experience starting from the idea and ending with achieving your dream",
+    "features": {
+      "materials": { "title": "Imported Materials", "desc": "We select the finest woods, metals, and natural leathers from the finest global suppliers" },
+      "designs": { "title": "Exclusive Designs", "desc": "A team of creative designers to execute furniture that reflects your organization's identity in a unique style" },
+      "warranty": { "title": "Comprehensive Warranty", "desc": "We offer an extended warranty of up to 5 years on all our durable products" },
+      "support": { "title": "Full Support Team", "desc": "Continuous technical consultations and customer service working around the clock for your comfort" },
+      "delivery": { "title": "Delivery & Installation", "desc": "We provide professional delivery and installation service all over the Kingdom" },
+      "prices": { "title": "Competitive Prices", "desc": "Global quality with reasonable local prices that suit different budgets" }
+    },
+    "stats_title": "Achievements We Are Proud Of",
+    "stats": {
+      "products": { "number": "500+", "label": "Exclusive Product" },
+      "clients": { "number": "1000+", "label": "Happy Client" },
+      "projects": { "number": "50+", "label": "Government Project" },
+      "years": { "number": "15+", "label": "Years Experience" }
+    },
+    "location_title": "Find Us",
+    "location_subtitle": "Our strategic location in the heart of Cairo makes it easy for you to visit us",
+    "address_title": "Address",
+    "address_text": "Autostrad Road, immediately after the Contractors Club, towards Maadi, in front of Munshiat Nasser, Al-Matlaa Station",
+    "hours_title": "Working Hours",
+    "hours_text": "Sat - Thu: 9 AM - 10 PM",
+    "contact_direct": "Direct Contact",
+    "open_maps": "Open in Google Maps",
+    "testimonials_list": [
+      { "name": "Eng. Khaled Al-Omari", "role": "CEO - Tech Company", "text": "The executive office supplied to our company reflects professionalism completely. The wood is very sturdy and delivery was fast." },
+      { "name": "Sara Mahmoud", "role": "HR Manager", "text": "We ordered 20 office chairs for the department, the chairs are very comfortable for long sitting and support the back." },
+      { "name": "Mohamed Hassan", "role": "Pharmacist", "text": "My new pharmacy furniture is entirely from you. The materials are strong and moisture resistant." },
+      { "name": "Ahmed Al-Sayed", "role": "University Professor", "text": "The home study room became heaven thanks to the desk and chair I bought." },
+      { "name": "Al-Fajr Contracting Co.", "role": "Business Sector", "text": "We dealt with them in furnishing the headquarters. Commitment to dates was excellent." }
+    ]
+  },
+  "faq_page": {
+    "hero_tag": "Help Center",
+    "hero_title": "Frequently Asked Questions",
+    "hero_subtitle": "Have a question? You might find your answer here. We have compiled the most common questions about our services and products.",
+    "help_card_title": "Didn't find your answer?",
+    "help_card_desc": "Our support team is ready to help you at any time during working hours.",
+    "help_card_btn": "Contact Us Now",
+    "contact_title": "Quick Contact Methods",
+    "labels": {
+      "call_us": "Call Us",
+      "work_hours": "Working Hours",
+      "address": "Address"
+    },
+    "categories": {
+      "shipping": {
+        "title": "Shipping & Delivery",
+        "q1": "Do you deliver to all governorates?",
+        "a1": "Yes, we provide delivery service to all governorates of the Arab Republic of Egypt. Shipping cost is calculated based on geographical location and shipment size.",
+        "q2": "What is the expected delivery time?",
+        "a2": "For in-stock products, delivery is within 3 to 5 working days. For special orders or made-to-order manufacturing, the period ranges from 10 to 15 days depending on complexity.",
+        "q3": "Does the delivery service include installation?",
+        "a3": "Yes, we provide a comprehensive 'delivery and installation' service carried out by a specialized technical team to ensure furniture is installed correctly and safely inside your office."
+      },
+      "warranty": {
+        "title": "Warranty & Maintenance",
+        "q1": "What is the warranty period for your products?",
+        "a1": "We offer a comprehensive warranty of up to 5 years on the metal and wooden structure, and a full year on electrical and mechanical parts (such as backrests and lifts).",
+        "q2": "What exactly does the warranty cover?",
+        "a2": "The warranty covers manufacturing defects, unnatural material wear, and movement malfunctions. It does not cover misuse or breakage resulting from shocks.",
+        "q3": "Do you provide maintenance service after the warranty expires?",
+        "a3": "Certainly, we have a permanent technical support team that provides periodic maintenance and repair services at nominal prices for our customers even after the warranty period ends."
+      },
+      "payment": {
+        "title": "Payment Methods",
+        "q1": "What payment methods are available?",
+        "a1": "We accept cash on delivery, bank transfer, and payment with all credit cards (Visa - Mastercard). We also provide installment systems through our banking partners.",
+        "q2": "Is it possible to pay in installments?",
+        "a2": "For companies and government entities, we offer flexible payment systems including a down payment and settling the rest after installation and receipt, or installment of the amount according to the contractual agreement."
+      },
+      "orders": {
+        "title": "Special Orders",
+        "q1": "Can I order a custom design for my office?",
+        "a1": "Yes, our 'Projects' department specializes in designing and executing custom furniture that suits your space and company identity. You can book an appointment with our engineers to view 3D designs before execution.",
+        "q2": "Do you deal with government entities and major companies?",
+        "a2": "Yes, 'Al-Tayeb' is an approved supplier of office furniture for many ministries, banks, and major companies. We have extensive experience in government contracting and tender procedures."
+      }
+    }
+  },
+  "shipping_page": {
+    "hero_badge": "Premium Delivery Service",
+    "hero_title": "Shipping & Delivery Policy",
+    "hero_subtitle": "At Al-Tayeb, we ensure your products arrive safely and on time, because we know your time is your most important investment.",
+    "sidebar": {
+      "delivery_title": "Delivery Times",
+      "cairo": "Greater Cairo:",
+      "cairo_time": "1 - 3 Days",
+      "governorates": "Other Governorates:",
+      "governorates_time": "3 - 5 Days",
+      "special": "Special Orders:",
+      "special_time": "By Agreement",
+      "payment_title": "Payment Methods",
+      "cod": "Cash on Delivery",
+      "transfer": "Bank Transfer",
+      "installment": "Installments via Partners",
+      "help_question": "Have a question about a shipment?",
+      "help_btn": "Contact Support"
+    },
+    "steps_title": "Delivery Steps",
+    "steps": {
+      "s1_title": "Order Confirmation",
+      "s1_desc": "Once we receive your order, our team calls you to confirm details and schedule a suitable time.",
+      "s2_title": "Preparation & Inspection",
+      "s2_desc": "The product is inspected and prepared in our warehouses to ensure its safety before shipping.",
+      "s3_title": "Safe Transport",
+      "s3_desc": "Products are transported using closed, equipped vehicles to protect furniture from scratches.",
+      "s4_title": "On-site Installation",
+      "s4_desc": "Our team installs the furniture in your office and removes packaging upon completion."
+    },
+    "zones_title": "Delivery Zones & Costs",
+    "table": {
+      "zone": "Zone",
+      "time": "Delivery Time",
+      "cost": "Shipping Cost",
+      "row1_zone": "Cairo & Giza",
+      "row1_time": "24 - 48 Hours",
+      "row1_cost": "Free*",
+      "row2_zone": "New Cities (New Cairo, Sheikh Zayed...)",
+      "row2_time": "2 - 3 Days",
+      "row2_cost": "Nominal Fee",
+      "row3_zone": "Alexandria & Delta",
+      "row3_time": "3 - 4 Days",
+      "row3_cost": "Determined on Request",
+      "row4_zone": "Other Governorates",
+      "row4_time": "5 - 7 Days",
+      "row4_cost": "Determined on Request",
+      "note": "* Free shipping applies to orders over 5000 EGP within Greater Cairo."
+    },
+    "notes_title": "Very Important Notes",
+    "notes_list": [
+      "Please ensure there is a working elevator or wide entrance to receive large desks. If there are obstacles (stairs, narrow door), please inform us in advance.",
+      "Delivery is to the ground floor only. Carrying to upper floors without an elevator may incur additional labor charges.",
+      "We recommend inspecting the product in front of the representative before signing for the shipment.",
+      "In case of any damage, you must inform us within 24 hours of receipt."
+    ]
+  },
+  "support_page": {
+    "hero_badge": "We are here to help you",
+    "hero_title": "Support & Help Center",
+    "hero_subtitle": "Facing a technical issue or have a question? Our team is ready to respond as soon as possible.",
+    "quick_access": {
+      "call": { "title": "Call Us Now", "desc": "Talk to us directly" },
+      "whatsapp": { "title": "WhatsApp", "desc": "Quick reply via WhatsApp" },
+      "faq": { "title": "FAQ", "desc": "Find answers" }
+    },
+    "form_title": "Submit a Support Request",
+    "form_subtitle": "Fill out the form below and you will be responded to within 24 hours.",
+    "labels": {
+      "name": "Full Name",
+      "phone": "Phone Number",
+      "email": "Email (Optional)",
+      "type": "Issue Type / Inquiry",
+      "details": "Request Details"
+    },
+    "placeholders": {
+      "name": "E.g.: Ahmed Mahmoud",
+      "phone": "01xxxxxxxxx",
+      "email": "email@example.com",
+      "details": "Please write your request details here, mentioning the order number if available..."
+    },
+    "options": [
+      "Product Inquiry",
+      "Order Issue",
+      "Delivery Delay",
+      "Maintenance Request",
+      "Suggestion or Complaint",
+      "Other"
+    ],
+    "submit": "Submit Request",
+    "loading": "Sending...",
+    "success_title": "Sent Successfully!",
+    "success_msg": "Thank you for contacting us, we will reply to you soon.",
+    "contact_title": "Contact Information",
+    "address_label": "Address",
+    "hours_label": "Working Hours",
+    "email_label": "Email",
+    "phones_title": "Direct Contact Numbers",
+    "link_shipping": "Shipping & Delivery Policy",
+    "link_returns": "Return & Warranty Policy"
+  },
+  "terms_page": {
+    "hero_badge": "Legal Framework",
+    "hero_title": "Terms and Conditions",
+    "hero_subtitle": "Please read these terms carefully before using our website or purchasing our products. Your use of the site implies your full agreement with these policies.",
+    "last_update": "Last Updated: January 2026",
+    "sidebar": {
+      "title": "Quick Links",
+      "warning_title": "Important Notice",
+      "warning_text": "Al-Tayeb Company reserves the right to modify these terms at any time without prior notice. Please review periodically."
+    },
+    "intro": "Welcome to the website of <strong>Al-Tayeb Office Furniture Company</strong>. All transactions and browsing on this site are subject to the terms and conditions outlined below, in accordance with the laws of the Arab Republic of Egypt.",
+    "articles": {
+      "a1_title": "Definitions",
+      "a1_list": [
+        "<strong>\"The Company\":</strong> Means Al-Tayeb Office Furniture and Decoration Company, headquartered in Cairo.",
+        "<strong>\"The Customer\":</strong> Any natural or legal person who purchases or browses through the site.",
+        "<strong>\"Products\":</strong> Include all office furniture, chairs, storage, and accessories displayed.",
+        "<strong>\"The Site\":</strong> The company's official electronic platform and all its pages."
+      ],
+      "a2_title": "Terms of Use",
+      "a2_intro": "The customer undertakes to use the site for legitimate purposes only, and the following is prohibited:",
+      "a2_list": [
+        "Using the site in a way that may cause disruption or damage.",
+        "Collecting personal data of other users without permission.",
+        "Posting or transmitting any illegal or offensive content.",
+        "Attempting unauthorized access to any part of the company's systems."
+      ],
+      "a3_title": "Products and Prices",
+      "a3_p1": "The company makes every effort to display colors and details accurately, but we do not guarantee that product images reflect reality 100% due to differences in display screens.",
+      "a3_p2": "Prices displayed in Egyptian Pounds are final prices inclusive of tax (unless otherwise stated). The company reserves the right to change prices at any time, and the applicable price is the one in effect at the time of order completion.",
+      "a4_title": "Orders and Payment",
+      "a4_p1": "The customer's receipt of the product and signature on the receipt constitutes final approval of the shipment's validity and safety.",
+      "a4_p2": "In case of online payment, transactions are processed through secure, approved payment gateways, and the company does not store bank card data.",
+      "a5_title": "Warranty and Returns",
+      "a5_p1": "Return and exchange operations are subject to the detailed return policy on the Returns Policy page.",
+      "a5_p2": "The warranty is void in cases of misuse, product modification, or breakage resulting from transport (if the customer transports it themselves).",
+      "a6_title": "Limitation of Liability",
+      "a6_p1": "The company is not responsible for any delay or failure to perform its obligations due to circumstances beyond its control (Force Majeure) such as strikes, natural disasters, or internet network problems.",
+      "a7_title": "Governing Law",
+      "a7_p1": "These terms are governed by and interpreted in accordance with the laws of the Arab Republic of Egypt. In case of any dispute, the Cairo courts have jurisdiction to adjudicate."
+    },
+    "footer_note": "By using this website, you acknowledge that you have read, understood, and agreed to all the terms and conditions mentioned above."
+  },
+  "returns_page": {
+    "hero_badge": "Your Rights Guaranteed",
+    "hero_title": "Return and Exchange Policy",
+    "hero_subtitle": "Your satisfaction is our priority. We are committed to providing a safe and fair shopping experience, which is why we have established a clear policy for returning or exchanging products.",
+    "sidebar": {
+      "timeframe_title": "Timeframe",
+      "replacement_label": "Product Replacement",
+      "replacement_time": "Within 14 Days",
+      "refund_label": "Cash Refund",
+      "refund_time": "Within 7 Days",
+      "how_title": "How to Request a Return?",
+      "how_text": "You can contact customer service directly to initiate a return request.",
+      "how_btn": "Contact Technical Support",
+      "warning_text": "Please keep all original packaging and invoices; they are a basic condition for accepting the return request."
+    },
+    "conditions_title": "Conditions for Acceptance",
+    "conditions_desc": "To ensure your return or exchange request is accepted, the following conditions must be met:",
+    "conditions_list": [
+      "The product must be in its original condition (unused)",
+      "The original box and packaging must be intact",
+      "Original tax invoice must be attached",
+      "No scratches or damage resulting from use",
+      "Return all accessories and keys if any",
+      "Report within the specified period (14 days)"
+    ],
+    "non_returnable_title": "Non-Returnable Items",
+    "non_returnable_list": [
+      "Custom-made products (special size desks, custom colors).",
+      "Discounted products or items listed in the \"Clearance\" section.",
+      "Products that have been assembled or used.",
+      "Iron safes that have been opened with their keys."
+    ],
+    "process_title": "Return Process Steps",
+    "process_steps": [
+      { "title": "Contact & Request", "desc": "Call customer service and provide the reason for return and order details." },
+      { "title": "Inspection & Preview", "desc": "Our representative will inspect the product at your location to ensure it meets the conditions." },
+      { "title": "Pickup & Return", "desc": "If approved, the representative will collect the product, pack it, and return it to the warehouse." },
+      { "title": "Refund", "desc": "The amount will be refunded within 7-14 working days via the same payment method or bank transfer." }
+    ],
+    "fees_title": "Important Note Regarding Fees",
+    "fees_text": "In case of return for a reason other than a manufacturing defect (e.g., customer changing their mind), the customer bears the shipping costs to and fro. However, if there is a manufacturing defect or an error in the shipment, all costs are borne by the company."
+  },
+  "privacy_page": {
+    "hero": {
+      "tag": "Your Data Protection is Our Priority",
+      "title": "Privacy Policy",
+      "subtitle": "At Al-Tayeb, we are committed to protecting your privacy. This policy explains how we collect, use, and protect your personal data when you visit our site.",
+      "date": "Last Updated: January 2026"
+    },
+    "sidebar": {
+      "badge_title": "Our Commitment",
+      "badge_text": "We adhere to global security standards to protect customer data and do not share it with any third parties for marketing purposes.",
+      "related_title": "Related Pages",
+      "terms_link": "Terms & Conditions",
+      "contact_link": "Contact Us",
+      "dpo_title": "Data Protection Officer",
+      "dpo_text": "For inquiries regarding your personal data:",
+      "dpo_email": "privacy@altayeb-eg.com"
+    },
+    "intro": "Al-Tayeb Office Furniture Company places customer privacy at the forefront of its priorities. This document outlines the nature of the data we collect, how it is used, and how it is maintained.",
+    "s1": {
+      "title": "Data We Collect",
+      "intro": "We collect only the necessary data to provide our services, including:",
+      "items": {
+        "id": { "title": "Identification Data:", "desc": "Full name, phone number, email address." },
+        "address": { "title": "Shipping Address:", "desc": "Area, city, detailed address to ensure product delivery." },
+        "payment": { "title": "Payment Data:", "desc": "(We do not store bank card data; transactions are processed via secure, encrypted payment gateways)." },
+        "browsing": { "title": "Browsing Data:", "desc": "IP address, browser type, pages visited to improve user experience." }
+      }
+    },
+    "s2": {
+      "title": "How Do We Use Your Data?",
+      "intro": "The company uses your data for the following purposes only:",
+      "list": [
+        "Processing orders and ensuring their correct delivery.",
+        "Communicating with you regarding order status, shipping, and technical support.",
+        "Sending offers and updates (if you agree to subscribe to the newsletter).",
+        "Improving website quality and services based on browsing behavior."
+      ]
+    },
+    "s3": {
+      "title": "Data Protection & Security",
+      "text": "We use advanced security protocols to protect your data, including SSL encryption (HTTPS) for all transmitted data. Our servers are protected by advanced firewall systems, and access to customer data is restricted to authorized employees for service purposes only."
+    },
+    "s4": {
+      "title": "Cookies",
+      "text": "We use cookies to improve your browsing experience (such as saving products in the cart and remembering language settings). You can control cookie settings through your browser, but disabling them may affect some site functions."
+    },
+    "s5": {
+      "title": "Sharing Data with Third Parties",
+      "emphasis": "We do not sell your data or share it for marketing purposes.",
+      "text": "We may share data only with necessary delivery and shipping partners to complete your order, or with banks to process payments, solely within the limits required by the business process."
+    },
+    "s6": {
+      "title": "Your Rights",
+      "rights": {
+        "access": { "title": "Right of Access", "desc": "Request a copy of your saved data." },
+        "edit": { "title": "Right to Rectify", "desc": "Correct or update your personal data." },
+        "delete": { "title": "Right to Erasure", "desc": "Request deletion of your data from our systems." },
+        "object": { "title": "Right to Object", "desc": "Unsubscribe from the newsletter." }
+      }
+    },
+    "update_notice": "We reserve the right to update the privacy policy periodically. Any changes will be posted on this page with an updated date."
+  },
+  "profile_page": {
+    "title": "Profile",
+    "admin_badge": "Admin",
+    "member_since": "Member since",
+    "active_sessions": "Active Devices & Locations",
+    "current_device": "Current Device",
+    "unknown_location": "Unknown",
+    "logout_device_title": "Log out from this device",
+    "edit_name_title": "Edit Name",
+    "save": "Save",
+    "change_password_title": "Change Password",
+    "current_password": "Current Password",
+    "new_password": "New Password",
+    "confirm_new_password": "Confirm New Password",
+    "change_password_btn": "Change Password",
+    "errors": {
+      "fetch_error": "Error fetching data",
+      "name_required": "Name is required",
+      "update_success": "Name updated successfully",
+      "password_fields_required": "All fields are required",
+      "password_mismatch": "Passwords do not match",
+      "password_success": "Password changed successfully",
+      "session_revoke_success": "Logged out from device"
+    }
+  },
+  "auth_layout": {
+    "company_name": "Al-Tayeb Company",
+    "company_desc": "Modern office furniture that suits all tastes",
+    "stat_products": "Product",
+    "stat_clients": "Client",
+    "stat_experience": "Years Exp."
+  },
+  "verify_otp_page": {
+    "title": "Verify Email",
+    "subtitle": "Enter the code sent to",
+    "verify_btn": "Verify",
+    "resend_in": "Resend in {seconds}s",
+    "resend_btn": "Resend Code",
+    "errors": {
+      "otp_required": "Please enter the full code",
+      "verify_success": "Account verified successfully!",
+      "verify_error": "An error occurred during verification",
+      "resend_success": "New code sent"
+    }
+  },
+  "register_page": {
+    "title": "Create New Account",
+    "subtitle": "Join us and enjoy the best shopping experience",
+    "name_label": "Full Name",
+    "name_placeholder": "Enter your name",
+    "email_label": "Email Address",
+    "password_label": "Password",
+    "confirm_password_label": "Confirm Password",
+    "pass_req_1": "At least 6 characters",
+    "pass_req_2": "Contains numbers",
+    "pass_req_3": "Contains letters",
+    "terms_pre": "I agree to the",
+    "terms_link": "Terms & Conditions",
+    "terms_and": "and",
+    "privacy_link": "Privacy Policy",
+    "submit_btn": "Create Account",
+    "login_link_pre": "Already have an account?",
+    "login_link": "Login",
+    "errors": {
+      "password_mismatch": "Passwords do not match",
+      "success": "Account created successfully!",
+      "error": "An error occurred during registration"
+    }
+  },
+  "login_page": {
+    "title": "Login",
+    "subtitle": "Welcome back! Please enter your details.",
+    "email_label": "Email",
+    "password_label": "Password",
+    "remember_me": "Remember me",
+    "forgot_password": "Forgot password?",
+    "submit_btn": "Login",
+    "divider": "Or continue with",
+    "google_btn": "Continue with Google",
+    "register_link_pre": "Don't have an account?",
+    "register_link": "Sign up",
+    "errors": {
+      "success": "Logged in successfully!",
+      "error": "An error occurred during login"
+    }
+  },
+  "orders_page": {
+    "title": "My Orders",
+    "empty_title": "No Previous Orders",
+    "empty_desc": "You haven't placed any orders yet. Start shopping now!",
+    "browse_btn": "Browse Products"
+  },
+  
+  "auth_layout": {
+    "company_name": "Al-Tayeb Furniture",
+    "company_desc": "We offer the most beautiful modern and classic designs with the highest quality and best prices to meet all your needs.",
+    "stat_products": "Products",
+    "stat_clients": "Clients",
+    "stat_experience": "Years Exp."
+  }
+
+}

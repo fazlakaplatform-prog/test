@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/lib/auth'; // تم التحديث
+import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { getExchangeRate, calculateUSDPrice } from '@/lib/currency';
 
@@ -17,6 +17,7 @@ export async function GET(request: NextRequest) {
     if (search) {
       where.OR = [
         { name: { contains: search, mode: 'insensitive' } },
+        { nameEn: { contains: search, mode: 'insensitive' } }, // بحث في الاسم الإنجليزي
         { description: { contains: search, mode: 'insensitive' } },
       ];
     }
@@ -33,6 +34,7 @@ export async function GET(request: NextRequest) {
 
     const rate = await getExchangeRate();
 
+    // نعيد جميع البيانات ليتحكم الفرنت إند في اللغة
     const productsWithUSD = products.map(product => ({
       ...product,
       variants: product.variants.map(variant => ({
@@ -51,21 +53,24 @@ export async function GET(request: NextRequest) {
 // إنشاء منتج جديد
 export async function POST(request: NextRequest) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth();
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
 
     const data = await request.json();
-    const { name, description, images, featured, categoryId, variants, heroSlides } = data;
+    // استلام البيانات باللغتين
+    const { name, nameEn, description, descriptionEn, images, featured, categoryId, variants, heroSlides } = data;
 
-    if (!name) return NextResponse.json({ error: 'اسم المنتج مطلوب' }, { status: 400 });
+    if (!name) return NextResponse.json({ error: 'اسم المنتج بالعربي مطلوب' }, { status: 400 });
     if (!variants || variants.length === 0) return NextResponse.json({ error: 'المتغيرات مطلوبة' }, { status: 400 });
 
     const product = await prisma.product.create({
       data: {
         name,
+        nameEn: nameEn || name, // الافتراضي هو الاسم العربي إذا لم يوجد إنجليزي
         description,
+        descriptionEn,
         images: images || [],
         featured: featured || false,
         categoryId: categoryId || null,

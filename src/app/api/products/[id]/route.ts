@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/lib/auth'; // تم التحديث
+import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { getExchangeRate, calculateUSDPrice } from '@/lib/currency';
 
 // ========== جلب منتج واحد ==========
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params; // استخراج القيمة
+    const { id } = await params;
 
     const product = await prisma.product.findUnique({
       where: { id },
@@ -47,22 +47,22 @@ export async function GET(
 // ========== تعديل منتج ==========
 export async function PUT(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth();
 
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
 
-    const { id } = await params; // استخراج القيمة
+    const { id } = await params;
     const data = await request.json();
-    const { name, description, images, featured, categoryId, variants, heroSlides } = data;
+    
+    // استلام البيانات باللغتين
+    const { name, nameEn, description, descriptionEn, images, featured, categoryId, variants, heroSlides } = data;
 
     if (!name) return NextResponse.json({ error: 'اسم المنتج مطلوب' }, { status: 400 });
-    if (!images || images.length === 0) return NextResponse.json({ error: 'الصور مطلوبة' }, { status: 400 });
-    if (!variants || variants.length === 0) return NextResponse.json({ error: 'المتغيرات مطلوبة' }, { status: 400 });
 
     const updatedProduct = await prisma.$transaction(async (tx) => {
       await tx.productVariant.deleteMany({ where: { productId: id } });
@@ -72,7 +72,9 @@ export async function PUT(
         where: { id },
         data: {
           name,
+          nameEn,
           description,
+          descriptionEn,
           images,
           featured: featured || false,
           categoryId: categoryId || null,
@@ -93,6 +95,8 @@ export async function PUT(
               mediaType: slide.mediaType,
               title: slide.title,
               subtitle: slide.subtitle,
+              titleEn: slide.titleEn,
+              subtitleEn: slide.subtitleEn,
               order: index,
             }))
           } : undefined
@@ -114,16 +118,16 @@ export async function PUT(
 // ========== حذف منتج ==========
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // تم الإصلاح
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth();
 
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
 
-    const { id } = await params; // استخراج القيمة
+    const { id } = await params;
 
     await prisma.product.delete({
       where: { id },

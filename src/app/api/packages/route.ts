@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/lib/auth'; // تم التحديث
+import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { getExchangeRate, calculateUSDPrice } from '@/lib/currency';
 
@@ -55,13 +55,14 @@ export async function GET(request: NextRequest) {
 // إنشاء باقة جديدة
 export async function POST(request: NextRequest) {
   try {
-    const session = await auth(); // تم التحديث
+    const session = await auth();
     if (!session || (session.user as any)?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'غير مصرح' }, { status: 401 });
     }
 
     const data = await request.json();
-    const { name, description, images, featured, categoryId, variants, heroSlides } = data;
+    // استلام البيانات باللغتين
+    const { name, nameEn, description, descriptionEn, images, featured, categoryId, variants, heroSlides } = data;
 
     if (!name || !variants || variants.length === 0) {
         return NextResponse.json({ error: 'الاسم والمتغيرات مطلوبة' }, { status: 400 });
@@ -70,7 +71,9 @@ export async function POST(request: NextRequest) {
     const newPackage = await prisma.package.create({
       data: {
         name,
+        nameEn: nameEn || name,
         description,
+        descriptionEn,
         images: images || [],
         featured: featured || false,
         categoryId: categoryId || null,
@@ -80,6 +83,8 @@ export async function POST(request: NextRequest) {
             mediaType: s.mediaType,
             title: s.title,
             subtitle: s.subtitle,
+            titleEn: s.titleEn,
+            subtitleEn: s.subtitleEn,
             order: index
           }))
         } : undefined,

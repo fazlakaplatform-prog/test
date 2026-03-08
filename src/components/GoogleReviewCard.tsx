@@ -2,8 +2,14 @@
 
 import { Star, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useI18n } from '@/i18n/client';
 
 export default function GoogleReviewCard() {
+  // Fix: Wrapper to provide the required 'count' property for the translation function
+  // استخدام 'as any' لتجاوز خطأ "union type too complex" في TypeScript
+  const originalT = useI18n();
+  const t = (key: string) => originalT(key as any, { count: 1 });
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -14,12 +20,11 @@ export default function GoogleReviewCard() {
     >
       <div className="relative bg-white dark:bg-zinc-900 rounded-[2rem] shadow-2xl border border-slate-100 dark:border-zinc-800 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden group hover:border-blue-500/50 transition-all duration-500">
         
-        {/* شريط جوجل الملون العلوي */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#4285F4] via-[#EA4335] to-[#FBBC05] to-[#34A853]"></div>
+        {/* Top Gradient Bar */}
+        <div className="absolute top-0 start-0 end-0 h-1.5 bg-gradient-to-r from-[#4285F4] via-[#EA4335] to-[#FBBC05] to-[#34A853]"></div>
 
-        {/* جزء الشعارات (دمج اللوجو مع جوجل) */}
+        {/* Logos Section */}
         <div className="flex items-center gap-3 shrink-0 order-1 md:order-none">
-            {/* لوجو الشركة */}
             <div className="relative w-16 h-16 bg-slate-50 dark:bg-zinc-800 rounded-2xl shadow-sm border border-slate-100 dark:border-zinc-700 p-2 flex items-center justify-center transform group-hover:scale-105 transition-transform duration-300">
                 <img 
                     src="/Altayeb Logo-10.png" 
@@ -28,12 +33,10 @@ export default function GoogleReviewCard() {
                 />
             </div>
 
-            {/* أيقونة ربط صغيرة */}
             <div className="text-slate-300 dark:text-zinc-600">
                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             </div>
 
-            {/* لوجو جوجل */}
             <div className="w-12 h-12 bg-white rounded-xl shadow-sm p-2 flex items-center justify-center border border-slate-100 transform group-hover:scale-105 transition-transform duration-300">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="100%" height="100%">
                     <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
@@ -44,10 +47,9 @@ export default function GoogleReviewCard() {
             </div>
         </div>
 
-        {/* جزء التقييم والنص */}
-        <div className="flex-1 text-center md:text-right order-3 md:order-none">
+        {/* Text & Rating Section */}
+        <div className="flex-1 text-center md:text-start order-3 md:order-none">
             <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
-                {/* تعديل التقييم ليصبح 4 نجوم كاملة فقط */}
                 <span className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-slate-800 to-slate-600 dark:from-white dark:to-zinc-300">4.0</span>
                 <div className="flex gap-1">
                     {[...Array(4)].map((_, i) => (
@@ -55,11 +57,11 @@ export default function GoogleReviewCard() {
                     ))}
                 </div>
             </div>
-            <h3 className="text-lg font-bold text-slate-700 dark:text-zinc-200">تقييم ممتاز على جوجل</h3>
-            <p className="text-sm text-slate-400 dark:text-zinc-500">بناءً على آراء العملاء الحقيقية</p>
+            <h3 className="text-lg font-bold text-slate-700 dark:text-zinc-200">{t('google_review.title')}</h3>
+            <p className="text-sm text-slate-400 dark:text-zinc-500">{t('google_review.subtitle')}</p>
         </div>
 
-        {/* زر التقييم */}
+        {/* Button */}
         <div className="shrink-0 order-2 md:order-none">
             <a
               href="https://share.google/D224yZNLUDLcejhmi"
@@ -67,7 +69,7 @@ export default function GoogleReviewCard() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-all duration-300 shadow-lg hover:shadow-blue-600/40 hover:-translate-y-1 border border-blue-500"
             >
-              رؤية التقييمات
+              {t('google_review.button')}
               <ExternalLink size={18} className="mt-0.5" />
             </a>
         </div>
